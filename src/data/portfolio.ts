@@ -1,11 +1,17 @@
+import { withBase } from '../utils/paths';
+
 // ============================================================================
-// TODO: Fill in your contact links and drop your resume at public/cv.pdf.
-// Leaving any value empty ('') automatically hides that link/button in the UI
-// so no broken links or placeholders appear in production.
+// Contact links & resume path (place resume PDF at public/cv.pdf).
+// Leaving any value empty ('') automatically hides that link/button in the UI.
 // ============================================================================
-const CONTACT_EMAIL = ''; // e.g. 'enzo@domain.com'
-const LINKEDIN_URL = ''; // e.g. 'https://linkedin.com/in/your-handle'
-const CV_PATH = ''; // e.g. '/cv.pdf' (place file in public/cv.pdf)
+const CONTACT_EMAIL = 'e.ferrari449@gmail.com';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/enzo-ferrari-dev/';
+const CV_PATH = 'cv.pdf'; // Resolves via withBase() -> public/cv.pdf
+
+// TODO: Adjust English level / Hero role if needed.
+const ENGLISH_LEVEL =
+  'Spanish (Native) · English (B2 Upper-Intermediate — technical reading & communication)';
+const HERO_ROLE = 'Full-Stack & Backend Developer · Systems Engineering Student';
 
 export interface NavItem {
   label: string;
@@ -32,8 +38,10 @@ export interface SiteMeta {
 
 export interface HeroData {
   headline: string;
+  role: string;
   subheadline: string;
   contextLine: string;
+  coreStack: string[];
 }
 
 export interface FlowNode {
@@ -129,13 +137,13 @@ export const portfolio: PortfolioData = {
   meta: {
     handle: 'enzo.dev',
     fullName: 'Enzo Ferrari',
-    role: 'Information Systems Engineering Student & Full-Stack / Systems Developer',
+    role: HERO_ROLE,
     location: 'Rosario, Santa Fe, Argentina',
     timezone: 'UTC-3',
     email: CONTACT_EMAIL || undefined,
     githubUrl: 'https://github.com/Enzo-09',
     linkedinUrl: LINKEDIN_URL || undefined,
-    cvPath: CV_PATH || undefined,
+    cvPath: CV_PATH ? withBase(CV_PATH) : undefined,
     cvLabel: 'Resume / CV',
     availability: {
       active: true,
@@ -152,9 +160,11 @@ export const portfolio: PortfolioData = {
 
   hero: {
     headline: 'Enzo Ferrari',
+    role: HERO_ROLE,
     subheadline:
-      '4th-year Information Systems Engineering student at UTN FRRo building full-stack web applications, Linux/eBPF tooling, and local LLM automation pipelines. Targeting part-time remote Trainee/Junior roles in full-stack, backend, or infrastructure.',
-    contextLine: 'rosario, ar · utn frro · cachyos / hyprland / quickshell',
+      'Building full-stack web applications, Linux/eBPF observability tooling, and local LLM automation pipelines. Targeting part-time remote Trainee/Junior roles in full-stack, backend, or infrastructure.',
+    contextLine: 'Rosario, AR (UTC-3) · ES / EN · UTN FRRo',
+    coreStack: ['TypeScript', 'React', 'Node.js', 'Python', 'Go', 'Docker'],
   },
 
   projects: [
@@ -494,10 +504,10 @@ export const portfolio: PortfolioData = {
         'React',
         'Node.js',
         'Express',
-        'NestJS',
         'FastAPI',
         'MySQL',
-        'Prisma / MikroORM',
+        'SQLite',
+        'MikroORM',
         'Tailwind CSS',
         'WebSockets',
       ],
@@ -505,16 +515,15 @@ export const portfolio: PortfolioData = {
     {
       id: 'systems-infra',
       title: 'Systems / Linux / Networking',
-      description: 'Linux daily environment, containers, VPNs, and enterprise networking labs.',
+      description: 'Linux systems, containers, VPNs, and enterprise networking labs.',
       items: [
-        'CachyOS (Arch Linux)',
-        'Hyprland / Quickshell',
+        'Linux',
         'Docker & Compose',
         'eBPF / Linux Kernel',
+        'systemd',
         'Tailscale & WireGuard',
         'Cisco & Fortinet Labs',
         'Enterprise Network Design',
-        'systemd',
       ],
     },
     {
@@ -537,13 +546,20 @@ export const portfolio: PortfolioData = {
     paragraphs: [
       "I'm a 4th-year Information Systems Engineering student at UTN FRRo (Universidad Tecnológica Nacional — Facultad Regional Rosario) in Rosario, Santa Fe, Argentina. I'm currently looking for a part-time remote Trainee or Junior Software Engineer role in full-stack, backend, or infrastructure/networking.",
       'My work spans TypeScript/React and Node.js/Python web applications, local LLM and media automation pipelines, and low-level Linux observability using eBPF and Go. Alongside software development, I actively practice enterprise network design and self-hosted infrastructure (Docker, Tailscale, WireGuard, Cisco/Fortinet labs).',
-      'I run CachyOS (Arch Linux) with Hyprland and Quickshell as my daily driver and prefer straightforward architectures, explicit data contracts, and reproducible setups over unnecessary abstraction.',
+      'Outside of web and backend work, I enjoy tinkering with Linux environments (running CachyOS with Hyprland and Quickshell) and prefer straightforward architectures, explicit data contracts, and reproducible setups over unnecessary abstraction.',
     ],
     highlights: [
       { label: 'Education', value: '4th-year Information Systems Engineering — UTN FRRo' },
       { label: 'Location', value: 'Rosario, Santa Fe, Argentina (UTC-3)' },
-      { label: 'Daily Driver', value: 'CachyOS (Arch Linux) · Hyprland · Quickshell' },
+      { label: 'Languages', value: ENGLISH_LEVEL },
       { label: 'Target Role', value: 'Part-time remote Trainee / Junior SWE' },
     ],
   },
 };
+
+// Normalize any relative project previewImage paths for subpath deployments (e.g. GitHub Pages).
+for (const project of portfolio.projects) {
+  if (project.previewImage) {
+    project.previewImage = withBase(project.previewImage);
+  }
+}

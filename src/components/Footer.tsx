@@ -39,9 +39,9 @@ export function Footer({ meta }: FooterProps) {
           {meta.email && (
             <a
               href={`mailto:${meta.email}`}
-              className="transition-colors duration-150 hover:text-ink"
+              className="text-ink-muted transition-colors duration-150 hover:text-ink"
             >
-              Email
+              {meta.email}
             </a>
           )}
           {meta.cvPath && (

@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Check, Copy, FileDown, Github, Linkedin, Terminal } from 'lucide-react';
+import {
+  ArrowDown,
+  Check,
+  Copy,
+  FileDown,
+  Github,
+  Linkedin,
+  MapPin,
+} from 'lucide-react';
 import type { HeroData, SiteMeta } from '../data/portfolio';
 
 interface HeroProps {
@@ -35,24 +43,60 @@ export function Hero({ meta, hero }: HeroProps) {
           </div>
         )}
 
-        {/* Headline & concise engineering summary */}
+        {/* Headline, explicit role & concise engineering summary */}
         <div className="space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {hero.headline}
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-ink-muted">
+          <div className="space-y-1.5">
+            <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              {hero.headline}
+            </h1>
+            <p className="text-base font-medium text-ink/90 sm:text-lg">
+              {hero.role}
+            </p>
+          </div>
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
             {hero.subheadline}
           </p>
         </div>
 
-        {/* Subtle technical metadata line */}
+        {/* Core technologies visible above the fold */}
+        <div className="flex flex-wrap items-center gap-1.5" aria-label="Core technologies">
+          {hero.coreStack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink-muted"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Recruiter-friendly metadata line */}
         <div className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
-          <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{hero.contextLine}</span>
         </div>
 
         {/* Action buttons */}
         <div className="flex flex-wrap items-center gap-2.5 pt-2">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-hover"
+          >
+            <span>View Projects</span>
+            <ArrowDown className="h-4 w-4" />
+          </a>
+
+          {meta.cvPath && (
+            <a
+              href={meta.cvPath}
+              download
+              className="inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-3.5 py-2 text-sm font-medium text-accent transition-colors duration-150 hover:border-accent/60 hover:bg-accent/15"
+            >
+              <FileDown className="h-4 w-4" />
+              <span>Download CV</span>
+            </a>
+          )}
+
           <a
             href={meta.githubUrl}
             target="_blank"
@@ -90,21 +134,10 @@ export function Hero({ meta, hero }: HeroProps) {
               ) : (
                 <>
                   <Copy className="h-4 w-4 text-ink-muted" />
-                  <span>Email</span>
+                  <span>Copy Email</span>
                 </>
               )}
             </button>
-          )}
-
-          {meta.cvPath && (
-            <a
-              href={meta.cvPath}
-              download
-              className="inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-3.5 py-2 text-sm font-medium text-accent transition-colors duration-150 hover:border-accent/60 hover:bg-accent/15"
-            >
-              <FileDown className="h-4 w-4" />
-              <span>Download CV</span>
-            </a>
           )}
         </div>
       </div>
