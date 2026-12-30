@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#09090b" stroke="#222630" stroke-width="2.5" />
+  <text
+    x="30"
+    y="40"
+    text-anchor="middle"
+    fill="#f4f4f5"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="24"
+    font-weight="600"
+    letter-spacing="-1"
+  >EF</text>
+  <circle cx="48" cy="39" r="3" fill="#3b82f6" />
+</svg>
